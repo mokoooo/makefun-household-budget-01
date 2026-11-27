@@ -52,8 +52,8 @@ function overview() {
     </section>
   </div>
   <section class="panel"><h2>What needs attention</h2>
-    <p>🍽️ <strong>Dining out is $24 over budget</strong> ($284 of $260) — two takeaways this week. The fix is already planned: cook at home on Friday and the month lands back on target.</p>
-    <p>🎬 <strong>Fun &amp; kids is $31 over</strong> ($351 of $320) — the football boots were a one-off, not a habit. Nothing else is over budget.</p>
+    <p>! <strong>Dining out is $24 over budget</strong> ($284 of $260) — two takeaways this week. The fix is already planned: cook at home on Friday and the month lands back on target.</p>
+    <p>! <strong>Fun &amp; kids is $31 over</strong> ($351 of $320) — the football boots were a one-off, not a habit. Nothing else is over budget.</p>
     <p><a href="#/transactions">Review every transaction →</a> &nbsp;·&nbsp; <a href="#/goals">Check the savings goals →</a></p>
   </section>`;
 }
@@ -105,6 +105,7 @@ function transactions() {
     });
   const out = shown.filter((t) => t.amount < 0).reduce((s, t) => s + -t.amount, 0);
   const inn = shown.filter((t) => t.amount > 0).reduce((s, t) => s + t.amount, 0);
+  const savingsOut = shown.filter((t) => t.amount < 0 && t.category === "savings").reduce((s, t) => s + -t.amount, 0);
   return `
   <h1>Transactions — November</h1>
   <p class="lede">${txns.length} entries so far. Filter by category, sort by date or amount, or add a new one — the totals below update at once.</p>
@@ -117,7 +118,7 @@ function transactions() {
       <option value="amount-desc" ${sortMode === "amount-desc" ? "selected" : ""}>Largest amount</option>
       <option value="amount-asc" ${sortMode === "amount-asc" ? "selected" : ""}>Smallest amount</option>
     </select></label>
-    <span style="margin-left:auto">Out <strong class="neg">${money(out)}</strong> · In <strong class="pos">${money(inn)}</strong></span>
+    <span style="margin-left:auto">Out <strong class="neg">${money(out)}</strong>${savingsOut ? ` <span style="font-size:13px;color:var(--muted)">(incl. ${money(savingsOut)} to savings)</span>` : ""} · In <strong class="pos">${money(inn)}</strong></span>
   </div>
   <section class="panel" style="margin-top:0">
   <table><thead><tr><th>Date</th><th>What</th><th>Category</th><th class="num">Amount</th></tr></thead><tbody>
@@ -140,7 +141,7 @@ function transactions() {
 function goals() {
   return `
   <h1>Savings goals</h1>
-  <p class="lede">Four goals, one automatic transfer of ${money(HOUSEHOLD.plannedSavings)} on the 17th of every month, split by the standing order below. Nothing here is a wish — each goal has a target, a date and a monthly amount.</p>
+  <p class="lede">Four goals, one automatic transfer of ${money(HOUSEHOLD.plannedSavings)} on the 17th of every month. Nothing here is a wish — each goal has a target, a date and a monthly amount.</p>
   ${GOALS.map((g) => {
     const pct = Math.round((g.saved / g.target) * 100);
     const left = g.target - g.saved;
@@ -149,7 +150,7 @@ function goals() {
       <div class="meter"><div style="width:${pct}%"></div></div>
       <p style="margin:8px 0 0">${esc(g.note)} <strong>${money(left)} to go</strong>, due ${esc(g.due)}.</p></section>`;
   }).join("")}
-  <div class="ok-note"><strong>On track:</strong> at ${money(HOUSEHOLD.plannedSavings)} a month the emergency fund hits its ${money(12000)} target in February, and the holiday gifts goal closes in December — ${money(120)} short, covered by the unassigned ${money(991)}.</div>`;
+  <div class="ok-note"><strong>On track:</strong> at ${money(HOUSEHOLD.plannedSavings)} a month the emergency fund hits its ${money(12000)} target in January, and the holiday gifts goal closes in December — ${money(120)} short, covered by the unassigned ${money(991)}.</div>`;
 }
 
 function calculator() {
@@ -180,9 +181,9 @@ function calculator() {
       <span class="num">${money(actualWants)} · ${Math.round((actualWants / HOUSEHOLD.income) * 100)}% (rule: 30%)</span></div>
     <div class="bar-row"><span>Savings</span><div class="bar-track"><div class="bar-fill" style="width:${savingsRate()}%"></div></div>
       <span class="num">${money(HOUSEHOLD.plannedSavings)} · ${savingsRate()}% (rule: 20%)</span></div>
-    <p style="margin:12px 0 0">The household runs lean on wants (16% vs the 30% rule) and puts the difference into savings — 22% instead of 20%. That is how the emergency fund got to 75% in two years.</p>
+    <p style="margin:12px 0 0">The household runs lean on wants (13% vs the 30% rule) and puts the difference into savings — 22% instead of 20%. That is how the emergency fund got to 75% in two years.</p>
   </section>
-  <div class="tip"><strong>Try it:</strong> type a smaller income — say $4,500 — and watch the needs slice grow past 50%. The rule bends for lower incomes; the habit that matters is saving something every month, even $50.</div>`;
+  <div class="tip"><strong>Try it:</strong> type your own take-home pay and see your 50/30/20 split — the shares stay exactly 50/30/20 whatever you type, so changing the income rescales all three slices but never changes the shares. The habit that matters is saving something every month, even $50.</div>`;
 }
 
 const ROUTES = { overview, budget, transactions, goals, calculator };

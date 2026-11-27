@@ -48,7 +48,7 @@ export const TRANSACTIONS = [
   { date: "2026-11-11", payee: "Electric & water bill", category: "utilities", amount: -187 },
   { date: "2026-11-12", payee: "Kids' football boots", category: "fun", amount: -72 },
   { date: "2026-11-13", payee: "Market Fresh — weekly shop", category: "groceries", amount: -128 },
-  { date: "2026-11-14", payee: "Noodle House — Friday takeaway", category: "dining", amount: -39 },
+  { date: "2026-11-14", payee: "Noodle House — Saturday takeaway", category: "dining", amount: -39 },
   { date: "2026-11-15", payee: "Internet & phones", category: "utilities", amount: -109 },
   { date: "2026-11-16", payee: "Dentist check-up — Ben", category: "health", amount: -85 },
   { date: "2026-11-17", payee: "Savings transfer — emergency fund", category: "savings", amount: -1500 },
@@ -64,14 +64,14 @@ export const TRANSACTIONS = [
   { date: "2026-11-05", payee: "Riverside Pizzeria", category: "dining", amount: -46 },
   { date: "2026-11-10", payee: "Kids' swimming lessons", category: "fun", amount: -95 },
   { date: "2026-11-15", payee: "Annual car service", category: "transport", amount: -187 },
-  { date: "2026-11-16", payee: "Sunday lunch — Riverside Cafe", category: "dining", amount: -68 },
+  { date: "2026-11-16", payee: "Monday lunch — Riverside Cafe", category: "dining", amount: -68 },
   { date: "2026-11-19", payee: "Board game — birthday present", category: "fun", amount: -48 },
   { date: "2026-11-20", payee: "Prescription refill", category: "health", amount: -53 },
   { date: "2026-11-22", payee: "Pizza night", category: "dining", amount: -52 },
   { date: "2026-11-23", payee: "Gift for a teacher", category: "misc", amount: -35 },
   { date: "2026-11-25", payee: "Takeaway — Thai", category: "dining", amount: -79 },
   { date: "2026-11-26", payee: "Household bits", category: "misc", amount: -30 },
-  { date: "2026-11-27", payee: "Sunday roast ingredients", category: "groceries", amount: -87 },
+  { date: "2026-11-27", payee: "Friday roast ingredients", category: "groceries", amount: -87 },
 ];
 
 export const GOALS = [
